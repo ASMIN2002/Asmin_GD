@@ -16,6 +16,12 @@ const galleryData = [
         title: "Instagram Poster",
         category: "Poster",
         image: "https://res.cloudinary.com/biyfgzxy/image/upload/gd3.png",
+    },
+     {
+        id: 4,
+        title: "Flipkart Poster",
+        category: "Poster",
+        image: "https://res.cloudinary.com/biyfgzxy/image/upload/gd4.png",
     }
 ];
 
