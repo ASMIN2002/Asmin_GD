@@ -4,7 +4,7 @@ import { ArrowRight, X, Sparkles } from "lucide-react";
 import galleryData from "../data/galleryData";
 
 function Home() {
-    const profileImage = galleryData[0]?.image;
+    const profileImage = "https://res.cloudinary.com/biyfgzxy/image/upload/Asmin2.jpg";
     const [lightbox, setLightbox] = useState(false);
 
     return (

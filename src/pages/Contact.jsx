@@ -19,9 +19,9 @@ function Contact() {
     };
 
     const socials = [
-        { icon: Mail, label: "Email", value: "hello@asmin.design", href: "mailto:hello@asmin.design", color: "text-indigo-500" },
-        { icon: SiInstagram, label: "Instagram", value: "@asmin.design", href: "https://instagram.com", color: "text-pink-500" },
-        { icon: SiWhatsapp, label: "WhatsApp", value: "+91 98765 43210", href: "https://wa.me/919876543210", color: "text-emerald-500" },
+        { icon: Mail, label: "Email", value: "asminkuldeep6@gmail.com", href: "mailto:asminkuldeep6@gmail.com", color: "text-indigo-500" },
+        { icon: SiInstagram, label: "Instagram", value: "@gdkuldeep", href: "https://www.instagram.com/gdkuldeep/", color: "text-pink-500" },
+        { icon: SiWhatsapp, label: "WhatsApp", value: "+91 9583282886", href: "https://wa.me/919583282886", color: "text-emerald-500" },
     ];
 
     return (

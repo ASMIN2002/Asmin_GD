@@ -3,7 +3,7 @@ import { ArrowRight, Palette, Layers, PenTool, Sparkles } from "lucide-react";
 import galleryData from "../data/galleryData";
 
 function About() {
-    const profileImage = galleryData[0]?.image;
+    const profileImage = "https://res.cloudinary.com/biyfgzxy/image/upload/Asmin2.jpg";
 
     const skills = [
         { name: "Poster Design", level: 95 },

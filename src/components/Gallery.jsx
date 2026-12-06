@@ -38,18 +38,6 @@ function Gallery() {
             </div>
 
             <div className="relative z-10 max-w-6xl mx-auto">
-                <div className="px-4 sm:px-6 pt-10 sm:pt-14 text-center">
-                    <h1 className="anim-fade-up text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                        My{" "}
-                        <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                            Work
-                        </span>
-                    </h1>
-                    <p className="anim-fade-up delay-100 mt-3 text-sm sm:text-base text-slate-500 dark:text-slate-400">
-                        Posters, packaging, and brand identities I&apos;ve crafted
-                    </p>
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 p-4 sm:p-6">
                     {galleryData.map((item, i) => (
                         <div
