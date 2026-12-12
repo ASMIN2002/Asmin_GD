@@ -1,13 +1,44 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
+
+const links = [
+    { to: "/gallery", label: "Gallery" },
+    { to: "/achievements", label: "Achievements" },
+    { to: "/about", label: "About" },
+    { to: "/contact", label: "Contact" },
+];
 
 function Navbar() {
     const { theme, toggleTheme } = useTheme();
     const [isOpen, setIsOpen] = useState(false);
+    const location = useLocation();
 
     const closeMenu = () => setIsOpen(false);
+
+    useEffect(() => {
+        setIsOpen(false);
+    }, [location.pathname]);
+
+    useEffect(() => {
+        document.body.style.overflow = isOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isOpen]);
+
+    useEffect(() => {
+        const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, []);
+
+    const desktopLinkClass = ({ isActive }) =>
+        `text-sm font-medium transition-colors ${isActive
+            ? "text-indigo-500 dark:text-indigo-400"
+            : "text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400"
+        }`;
 
     return (
         <>
@@ -22,9 +53,11 @@ function Navbar() {
                     </Link>
 
                     <div className="hidden md:flex items-center gap-6">
-                        <Link to="/gallery" className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Gallery</Link>
-                        <Link to="/about" className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">About</Link>
-                        <Link to="/contact" className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">Contact</Link>
+                        {links.map((l) => (
+                            <NavLink key={l.to} to={l.to} className={desktopLinkClass}>
+                                {l.label}
+                            </NavLink>
+                        ))}
                         <button
                             onClick={toggleTheme}
                             aria-label="Toggle theme"
@@ -54,12 +87,26 @@ function Navbar() {
             </nav>
 
             <div
-                className={`fixed inset-0 z-40 bg-white dark:bg-slate-950 flex flex-col items-center justify-center gap-8 md:hidden transition-all duration-300 ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+                className={`fixed inset-0 z-40 bg-white dark:bg-slate-950 flex flex-col items-center justify-center gap-8 md:hidden transition-all duration-300 ${isOpen
+                        ? "opacity-100 translate-y-0 pointer-events-auto"
+                        : "opacity-0 -translate-y-2 pointer-events-none"
                     }`}
             >
-                <Link to="/gallery" onClick={closeMenu} className="text-3xl font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-500 transition-colors">Gallery</Link>
-                <Link to="/about" onClick={closeMenu} className="text-3xl font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-500 transition-colors">About</Link>
-                <Link to="/contact" onClick={closeMenu} className="text-3xl font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-500 transition-colors">Contact</Link>
+                {links.map((l) => (
+                    <NavLink
+                        key={l.to}
+                        to={l.to}
+                        onClick={closeMenu}
+                        className={({ isActive }) =>
+                            `text-3xl font-bold transition-colors ${isActive
+                                ? "text-indigo-500 dark:text-indigo-400"
+                                : "text-slate-800 dark:text-slate-100 hover:text-indigo-500"
+                            }`
+                        }
+                    >
+                        {l.label}
+                    </NavLink>
+                ))}
             </div>
         </>
     );
