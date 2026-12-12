@@ -10,6 +10,12 @@ const achievementsData = {
             title: "PCDA INFOTECH",
             year: "2026",
             image: "https://res.cloudinary.com/biyfgzxy/image/upload/c1.png",
+        },
+        {
+            id: 2,
+            title: "CANVA DESIGN SCHOOL",
+            year: "2025",
+            image: "https://res.cloudinary.com/biyfgzxy/image/upload/c2.png",
         }
     ],
     other: [
